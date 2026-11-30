@@ -48,6 +48,15 @@ header p{margin:0;color:rgba(255,255,255,.86);max-width:46em}
 nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;font-size:13px}
 nav a{padding:5px 14px;color:#fff;text-decoration:none;font-weight:700;border:2px solid #fff}
 nav a:hover,nav a:focus-visible{background:#ffe100;border-color:#ffe100;color:#111}
+/* ジャンルの並び（ヘッダーの下の段。portal.py が入れる。今のジャンルは黄の地。狭い画面では見出しを上に出し、並びは折り返す。2026-11-30 S-1） */
+.genre-nav{display:flex;align-items:baseline;gap:6px 14px;margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.35);font-size:12px}
+.genre-nav .gn-top{flex:none;padding:0;border:0;font-weight:900;letter-spacing:.06em;color:#ffe100}
+.genre-nav .gn-top:hover,.genre-nav .gn-top:focus-visible{background:none;color:#fff;text-decoration:underline}
+.genre-nav ul{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.genre-nav li a{display:block;padding:2px 9px;border:1px solid rgba(255,255,255,.6)}
+.genre-nav li a:hover,.genre-nav li a:focus-visible{border-color:#ffe100}
+.genre-nav li a[aria-current]{background:#ffe100;border-color:#ffe100;color:#111}
+@media (max-width:640px){.genre-nav{flex-direction:column;align-items:flex-start}.genre-nav ul{flex:none;width:100%}}
 .up{color:var(--up)} .down{color:var(--down)}
 .banner{background:var(--banner);color:var(--banner-ink);border:2px solid var(--ink);padding:10px 14px;margin:20px 0;font-size:14px}
 .card{background:var(--surface-1);border:2px solid var(--ink);padding:22px;margin-top:22px;box-shadow:var(--shadow)}
