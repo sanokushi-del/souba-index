@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ja">
+<title>相場指数 月報</title>
+<subtitle>ジャンルごとの1か月の相場の動き</subtitle>
+<link rel="self" type="application/atom+xml" href="https://souba-index.com/feed.xml"/>
+<link rel="alternate" type="text/html" href="https://souba-index.com/report/"/>
+<id>https://souba-index.com/feed.xml</id>
+<updated>2026-12-03T00:00:00+09:00</updated>
+<author><name>相場指数</name></author>
+<entry>
+<title>2026年11月の月報（速報）｜腕時計 ▼2.6%・ウイスキー ▲6.4% ほか9ジャンル</title>
+<link rel="alternate" type="text/html" href="https://souba-index.com/report/2026-11.html"/>
+<id>https://souba-index.com/report/2026-11.html</id>
+<updated>2026-12-03T00:00:00+09:00</updated>
+<summary type="text">2026年11月の11ジャンルの相場の動き（速報）。腕時計 ▼2.6%、ウイスキー ▲6.4%。ぶれの大きいジャンルは参考値として載せ、ジャンルごとの上げ・下げの大きい品目も出しています。</summary>
+</entry>
+</feed>
