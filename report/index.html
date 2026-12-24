@@ -111,14 +111,17 @@ details summary{cursor:pointer;color:var(--text-secondary);font-size:13px;margin
 footer{margin-top:44px;padding-top:14px;border-top:4px solid var(--ink);color:var(--text-muted);font-size:12px} footer a{color:var(--text-secondary)}
 .only-narrow{display:none} @media (max-width:640px){.only-wide{display:none}.only-narrow{display:block}.tile .value{font-size:34px}.card{padding:16px}header{padding:32px 16px 16px;box-shadow:5px 5px 0 var(--up)}header h1{font-size:25px}.tiles{gap:12px}}
 /* 品目の表: 品目名は折り返す（相場と「楽天で探す」を横にスクロールせずに見せる）。狭い画面では余白を詰め、見出しも折り返す（2026-11-28 L-3） */
-#lens-table td.nm{white-space:normal;min-width:11em;max-width:20em;line-height:1.4} #lens-table .subline{font-size:11px;color:var(--text-muted);overflow-wrap:anywhere}
+.itable td.nm{white-space:normal;min-width:11em;max-width:20em;line-height:1.4} .itable .subline{font-size:11px;color:var(--text-muted);overflow-wrap:anywhere}
+/* 「いまの出品」の件数（値段の下に小さく）と、まだ相場の無い品目の折りたたみ（2026-12-24 M-4・M-10） */
+.itable .subline.cnt{display:block}
+.more-items{margin-top:18px;border-top:2px solid var(--ink)} .more-items summary{padding:4px 0;font-size:14px;font-weight:800;color:var(--text-primary)}
 /* 動きが大きく指数に入れていない品目の注記（広い画面でも出す。品目名の下の1行。2026-11-28 L-10） */
-#lens-table .subline.jump{display:block;margin-top:2px}
+.itable .subline.jump{display:block;margin-top:2px}
 /* 品目のページ（items/）へのリンクは、表の中で浮かないよう文字の色のまま、下線だけで示す（2026-11-29 L-13） */
-#lens-table td.nm a.itemlink{color:var(--text-primary);text-decoration:underline;text-decoration-color:var(--series-1);
+.itable td.nm a.itemlink{color:var(--text-primary);text-decoration:underline;text-decoration-color:var(--series-1);
   text-decoration-thickness:2px;text-underline-offset:3px}
-#lens-table td.nm a.itemlink:hover,#lens-table td.nm a.itemlink:focus-visible{text-decoration-color:var(--ink)}
-@media (max-width:640px){#lens-table th,#lens-table td{padding:8px 6px}#lens-table th{white-space:normal;word-break:keep-all}#lens-table td.nm{min-width:9em}#lens-table td.price{white-space:normal}}
+.itable td.nm a.itemlink:hover,.itable td.nm a.itemlink:focus-visible{text-decoration-color:var(--ink)}
+@media (max-width:640px){.itable th,.itable td{padding:8px 6px}.itable th{white-space:normal;word-break:keep-all}.itable td.nm{min-width:9em}.itable td.price{white-space:normal}}
 .prose h2{font-size:17px;margin-top:28px} .prose li{margin:4px 0} .prose code{background:var(--accent-wash);padding:1px 5px}
 
 header{padding:40px 30px 26px}
@@ -260,12 +263,12 @@ header .tagline{font-size:clamp(15px,3vw,22px);margin-bottom:14px}
 <h1 class="rep-h">月報</h1>
 <p class="tagline">中古・プレミア品の相場を、毎日、数字で。</p>
 <p>毎月、ジャンルごとの1か月の相場の動きを1ページにまとめています。</p>
-<nav><a href="../feed.xml">Atom フィード</a></nav><nav class="genre-nav" aria-label="ジャンル"><a class="gn-top" href="../">相場指数トップ</a><ul><li><a href="../watch/">腕時計</a></li><li><a href="../whisky/">ウイスキー</a></li><li><a href="../tcg/">トレカBOX</a></li><li><a href="../bag/">ヴィトン</a></li><li><a href="../sneaker/">スニーカー</a></li><li><a href="../camera/">カメラ</a></li><li><a href="../lens/">レンズ</a></li><li><a href="../sake/">日本酒</a></li><li><a href="../lego/">LEGO</a></li><li><a href="../memory/">PCメモリ</a></li><li><a href="../gpu/">グラボ</a></li></ul></nav>
+<nav><a href="../feed.xml">Atom フィード</a></nav><nav class="genre-nav" aria-label="ジャンル"><a class="gn-top" href="../">相場指数トップ</a><ul><li><a href="../watch/">腕時計</a></li><li><a href="../bag/">ヴィトン</a></li><li><a href="../sneaker/">スニーカー</a></li><li><a href="../camera/">カメラ</a></li><li><a href="../lens/">レンズ</a></li><li><a href="../whisky/">ウイスキー</a></li><li><a href="../tcg/">トレカBOX</a></li><li><a href="../sake/">日本酒</a></li><li><a href="../lego/">LEGO</a></li><li><a href="../memory/">PCメモリ</a></li><li><a href="../gpu/">グラボ</a></li></ul></nav>
 </header>
-<section class="sec"><h2>号の一覧</h2><p>新しい号から並べています。</p><ul class="issues"><li><a href="2026-11.html"><span class="ik">2026年11月号<em class="stamp fin">確定</em></span><span class="id">腕時計 ▼2.3%・ウイスキー ▲5.9% ほか9ジャンル</span></a></li></ul></section>
+<section class="sec"><h2>号の一覧</h2><p>新しい号から並べています。</p><ul class="issues"><li><a href="2026-11.html"><span class="ik">2026年11月号<em class="stamp fin">確定</em></span><span class="id">腕時計 ▼2.4%・ウイスキー ▼0.6% ほか9ジャンル</span></a></li></ul></section>
 <footer>
-<p>本サイトは価格データの統計情報を提供するもので、特定の商品の売買を勧めるものではありません。売れた価格の指数は、掲載終了を成約とみなした推定値を含みます。新品の店頭価格の指数は表示価格の統計で、実際に売れた価格ではありません。</p>
+<p>本サイトは価格データの統計情報を提供するもので、特定の商品の売買を勧めるものではありません。売れた価格の指数は、掲載終了を成約とみなした推定値を含みます。店頭価格の指数は表示価格の統計で、実際に売れた価格ではありません。</p>
 <p><a href="https://webservice.rakuten.co.jp/" target="_blank" rel="noopener">Supported by Rakuten Developers</a> ／ <a href="https://developer.yahoo.co.jp/sitemap/" target="_blank" rel="noopener">Webサービス by Yahoo! JAPAN</a></p>
-<p>更新: 2026-12-24</p>
+<p>更新: 2026-12-25</p>
 </footer>
 </div></body></html>

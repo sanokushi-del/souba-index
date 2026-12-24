@@ -110,20 +110,23 @@ details summary{cursor:pointer;color:var(--text-secondary);font-size:13px;margin
 footer{margin-top:44px;padding-top:14px;border-top:4px solid var(--ink);color:var(--text-muted);font-size:12px} footer a{color:var(--text-secondary)}
 .only-narrow{display:none} @media (max-width:640px){.only-wide{display:none}.only-narrow{display:block}.tile .value{font-size:34px}.card{padding:16px}header{padding:32px 16px 16px;box-shadow:5px 5px 0 var(--up)}header h1{font-size:25px}.tiles{gap:12px}}
 /* 品目の表: 品目名は折り返す（相場と「楽天で探す」を横にスクロールせずに見せる）。狭い画面では余白を詰め、見出しも折り返す（2026-11-28 L-3） */
-#lens-table td.nm{white-space:normal;min-width:11em;max-width:20em;line-height:1.4} #lens-table .subline{font-size:11px;color:var(--text-muted);overflow-wrap:anywhere}
+.itable td.nm{white-space:normal;min-width:11em;max-width:20em;line-height:1.4} .itable .subline{font-size:11px;color:var(--text-muted);overflow-wrap:anywhere}
+/* 「いまの出品」の件数（値段の下に小さく）と、まだ相場の無い品目の折りたたみ（2026-12-24 M-4・M-10） */
+.itable .subline.cnt{display:block}
+.more-items{margin-top:18px;border-top:2px solid var(--ink)} .more-items summary{padding:4px 0;font-size:14px;font-weight:800;color:var(--text-primary)}
 /* 動きが大きく指数に入れていない品目の注記（広い画面でも出す。品目名の下の1行。2026-11-28 L-10） */
-#lens-table .subline.jump{display:block;margin-top:2px}
+.itable .subline.jump{display:block;margin-top:2px}
 /* 品目のページ（items/）へのリンクは、表の中で浮かないよう文字の色のまま、下線だけで示す（2026-11-29 L-13） */
-#lens-table td.nm a.itemlink{color:var(--text-primary);text-decoration:underline;text-decoration-color:var(--series-1);
+.itable td.nm a.itemlink{color:var(--text-primary);text-decoration:underline;text-decoration-color:var(--series-1);
   text-decoration-thickness:2px;text-underline-offset:3px}
-#lens-table td.nm a.itemlink:hover,#lens-table td.nm a.itemlink:focus-visible{text-decoration-color:var(--ink)}
-@media (max-width:640px){#lens-table th,#lens-table td{padding:8px 6px}#lens-table th{white-space:normal;word-break:keep-all}#lens-table td.nm{min-width:9em}#lens-table td.price{white-space:normal}}
+.itable td.nm a.itemlink:hover,.itable td.nm a.itemlink:focus-visible{text-decoration-color:var(--ink)}
+@media (max-width:640px){.itable th,.itable td{padding:8px 6px}.itable th{white-space:normal;word-break:keep-all}.itable td.nm{min-width:9em}.itable td.price{white-space:normal}}
 .prose h2{font-size:17px;margin-top:28px} .prose li{margin:4px 0} .prose code{background:var(--accent-wash);padding:1px 5px}
 </style></head>
 <body><div class="wrap">
 <header><h1>PCメモリ価格指数<span class="beta">β</span></h1>
 <p>パソコン用メモリ（DDR5・DDR4）の主な規格の新品の店頭価格を、毎月指数にしています。</p>
-<nav><a href="./">指数</a><a href="methodology.html">算出方法</a><a href="data/index_monthly.csv">CSV（指数）</a><a href="data/index_daily.csv">CSV（日足）</a><a href="data/lens_monthly.csv">CSV（規格別）</a></nav><nav class="genre-nav" aria-label="ジャンル"><a class="gn-top" href="../">相場指数トップ</a><ul><li><a href="../watch/">腕時計</a></li><li><a href="../whisky/">ウイスキー</a></li><li><a href="../tcg/">トレカBOX</a></li><li><a href="../bag/">ヴィトン</a></li><li><a href="../sneaker/">スニーカー</a></li><li><a href="../camera/">カメラ</a></li><li><a href="../lens/">レンズ</a></li><li><a href="../sake/">日本酒</a></li><li><a href="../lego/">LEGO</a></li><li><a href="../memory/" aria-current="true">PCメモリ</a></li><li><a href="../gpu/">グラボ</a></li></ul></nav>
+<nav><a href="./">指数</a><a href="methodology.html">算出方法</a><a href="data/index_monthly.csv">CSV（指数）</a><a href="data/index_daily.csv">CSV（日足）</a><a href="data/lens_monthly.csv">CSV（規格別）</a></nav><nav class="genre-nav" aria-label="ジャンル"><a class="gn-top" href="../">相場指数トップ</a><ul><li><a href="../watch/">腕時計</a></li><li><a href="../bag/">ヴィトン</a></li><li><a href="../sneaker/">スニーカー</a></li><li><a href="../camera/">カメラ</a></li><li><a href="../lens/">レンズ</a></li><li><a href="../whisky/">ウイスキー</a></li><li><a href="../tcg/">トレカBOX</a></li><li><a href="../sake/">日本酒</a></li><li><a href="../lego/">LEGO</a></li><li><a href="../memory/" aria-current="true">PCメモリ</a></li><li><a href="../gpu/">グラボ</a></li></ul></nav>
 </header>
 
 <section class="card prose">
@@ -133,27 +136,28 @@ footer{margin-top:44px;padding-top:14px;border-top:4px solid var(--ink);color:va
 <li><strong>名寄せ</strong>: 出品タイトルから、世代（DDR5・DDR4）・速度（5600など。PC5-44800のような書き方も読みます）・形（デスクトップ用・ノート用のSO-DIMM）・1枚の容量・枚数を読み取り、規格の辞書と照合します。メーカーは問いません。読み取った値が食い違うもの、容量や枚数を選べる出品、型番しか書いていない出品は使いません。</li>
 <li><strong>除外</strong>: 中古・開封品・訳あり品、サーバー用（RDIMM・ECC）、CUDIMMなどの別規格、パソコン本体、まとめ売りは指数に入れません。</li>
 <li><strong>店の範囲</strong>: 楽天市場・Yahoo!ショッピングとも、PCパーツ専門店・家電量販店・メーカーや代理店の直販の出品だけを使います。輸入代行・並行輸入の店は、同じ商品を国内の店より1〜5割高く出していることが多く、店頭価格を表さないためです。</li>
-<li><strong>店頭価格</strong>: 毎日の収集で在庫ありとして出ている出品の価格を記録し、出品ごとに月の中の中央値を取って、その月の1件として数えます。新品は同じ出品が在庫を足しながら売られ続けるので、掲載が終わった出品を「売れた」とみなす方法は使いません。同じ在庫を系列の複数の店や楽天・Yahoo!の両方に出している場合は、1件として数えます（同じ会社の店なら、楽天とYahoo!で値段が3%以内で違っても同じ商品とみなします）。</li>
+<li><strong>店頭価格</strong>: 毎日の収集で在庫ありとして出ている出品の価格を記録し、出品ごとに月の中の中央値を取って、その月の1件として数えます。同じ出品が在庫を足しながら売られ続けるので、掲載が終わった出品を「売れた」とみなす方法は使いません。同じ在庫を系列の複数の店や楽天・Yahoo!の両方に出している場合は、1件として数えます（同じ会社の店なら、楽天とYahoo!で値段が3%以内で違っても同じ商品とみなします）。</li>
 <li><strong>外れ値</strong>: 規格×月ごとに、log価格の中央値から3MADを超えて離れたものを除きます。</li>
 <li><strong>状態</strong>: 新品だけを使うので、状態の補正はしません。中古・開封品・展示品などは除外します。</li>
 <li><strong>連鎖指数</strong>: 前月と当月の両方に出ていた同じ出品の価格の比を取り、規格ごとに幾何平均します（同じ出品が3件以上ある規格だけ）。同じ規格でも店やブランドによって値付けが大きく違うので、中央値どうしを比べると、高い出品と安い出品の割合が変わるだけで指数が動いてしまうためです。1か月で2倍を超えて上がった出品や、50%未満に下がった出品は、同じページで別の商品に差し替えたとみなして使いません。規格ごとの変化を、同じ出品の件数で重み付けした幾何平均で月々つなぎます。表の「3か月」「期初来」も、同じ出品の値動きから計算します。</li>
+
 <li><strong>日足</strong>: 月次とは別に、収集日ごとの指数も出します。前の収集日と当日の両方に出ていた同じ出品の価格の比を、月次の連鎖指数と同じ決まり（規格ごとの幾何平均・件数の重み・2倍を超える動きは使わない）で毎日つなぎます。最初の収集日を100とします。収集のなかった日は飛ばして、次の収集日とつなぎます。月次は出品ごとに月の中の中央値を取ってから比べるので、日足をつないだ値と月次の値は一致しません。</li>
 <li><strong>検証用ヘドニック指数</strong>: 全出品をプールし、<code>log価格 = 規格固定効果 + 月ダミー</code> を推定して、月ダミーを指数にします。</li>
 </ol>
 <h2>限界</h2>
 <ul>
-<li>表示価格には、送料・ポイント還元・クーポンを含みません。実際に売れた価格とは違います。</li><li>APIの検索結果の上位に出てくる出品だけを見ています。出品の多い品目では、すべての出品の価格ではありません。</li><li>件数が少ない月は、前月の値を据え置きます。据え置いた月は、ページ先頭の総合指数と前月比を「—」と出します（グラフと表には前月の値のまま載せるので、グラフの線は動きなしではありません）。グループ別の指数も同じ扱いです。算出対象の規格の数は表で確認できます。</li><li>各月は月末の収集で確定します（確定済みの最終月: 2026-11）。確定前の当月の値は速報として出し、毎日の収集で変わります。</li>
+<li>表示価格には、送料・ポイント還元・クーポンを含みません。実際に売れた価格とは違います。</li><li>店は同じ出品の値段をあまり変えないので、動きは実際の相場より小さめに出ます。新しく出た出品は、次の月から同じ出品どうしで比べます。前からある出品との値段の差は、指数に入りません。</li><li>APIの検索結果の上位に出てくる出品だけを見ています。出品の多い品目では、すべての出品の価格ではありません。</li><li>件数が少ない月は、前月の値を据え置きます。据え置いた月は、ページ先頭の総合指数と前月比を「—」と出します（グラフと表には前月の値のまま載せるので、グラフの線は動きなしではありません）。グループ別の指数も同じ扱いです。算出対象の規格の数は表で確認できます。</li><li>各月は月末の収集で確定します（確定済みの最終月: 2026-11）。確定前の当月の値は速報として出し、毎日の収集で変わります。</li>
 </ul>
-<h2>確定した値の記録と改定</h2><ul><li>確定した月の総合指数は、確定した日に記録します（<a href="data/index_published.csv">記録のCSV</a>）。</li><li>名寄せの辞書の手直し、計算方法の変更で、確定した月の値が後から変わったときは、指数のページの表に「改定」と書き、確定したときの値を並べます。速報の値が変わるのは、改定に含めません。</li><li>記録した月（2026年11月〜2026年11月）に、改定はありません。</li></ul>
+<h2>確定した値の記録</h2><ul><li>確定した月の総合指数は、確定した日に記録し、あとから変えません（<a href="data/index_published.csv">記録のCSV</a>）。</li><li>名寄せの辞書の手直し、計算方法の変更で、計算し直すと確定した月の値が変わることがあります。そのときは、指数のページの表に「いま計算すると」の値を並べます。次の月の値は、確定した値に、計算し直した前月比を掛けて出します。</li><li>記録した月（2026年11月〜2026年11月）は、いま計算し直しても同じ値です。</li></ul>
 <h2>今回のデータ</h2>
-<ul><li>指数に使った出品（出品×月の延べ）: 753件</li><li>指数に入れなかった出品（理由が2つ以上ある出品は、それぞれに数えます）<ul><li>対象の店（上の「店の範囲」）以外の出品: 5,645件</li><li>楽天とYahoo!の両方に出ていた同じ在庫（1件にまとめた分）: 198件</li><li>外れ値: 40件</li><li>サーバー用（RDIMM・ECC）: 31件</li><li>中古・開封品・訳あり品: 11件</li><li>系列の複数の店に出ていた同じ在庫（1件にまとめた分）: 2件</li></ul></li></ul>
+<ul><li>指数に使った出品（出品×月の延べ）: 758件</li><li>指数に入れなかった出品（理由が2つ以上ある出品は、それぞれに数えます）<ul><li>対象の店（上の「店の範囲」）以外の出品: 5,660件</li><li>楽天とYahoo!の両方に出ていた同じ在庫（1件にまとめた分）: 197件</li><li>外れ値: 42件</li><li>サーバー用（RDIMM・ECC）: 31件</li><li>中古・開封品・訳あり品: 11件</li><li>系列の複数の店に出ていた同じ在庫（1件にまとめた分）: 2件</li></ul></li></ul>
 </section>
 <footer>
 <p>本サイトは価格データの統計情報を提供するもので、特定の商品の売買を勧めるものではありません。価格は店頭の表示価格（送料・ポイント還元を含まない）の統計で、実際に売れた価格ではありません。</p>
 
 <p>【広告】「楽天で探す」のリンクは楽天アフィリエイトを利用しています。リンク先で購入があると、本サイトに紹介料が支払われることがあります。</p>
 <p><a href="https://webservice.rakuten.co.jp/" target="_blank" rel="noopener">Supported by Rakuten Developers</a> ／ <a href="https://developer.yahoo.co.jp/sitemap/" target="_blank" rel="noopener">Webサービス by Yahoo! JAPAN</a></p>
-<p>更新: 2026-12-24</p>
+<p>更新: 2026-12-25</p>
 </footer></div><script>
 (function(){
   function fmt(v,unit,dec){ if(v===null||v===undefined) return '—';
@@ -193,14 +197,18 @@ footer{margin-top:44px;padding-top:14px;border-top:4px solid var(--ink);color:va
     });
   });
 
-  // 品目の表: 並べ替え・グループ絞り込み・検索
-  var table = document.getElementById('lens-table'); if(!table) return;
-  var tbody = table.tBodies[0], group = 'all', q = '';
+  // 品目の表（相場のある品目と、折りたたんだ「まだ件数が足りない品目」の2つ）: 並べ替え・グループ絞り込み・検索
+  var tables = Array.prototype.slice.call(document.querySelectorAll('.itable')); if(!tables.length) return;
+  var more = document.querySelector('.more-items'), wasOpen = more && more.open, group = 'all', q = '';
   function apply(){
-    Array.prototype.forEach.call(tbody.rows, function(r){
-      var okG = group==='all' || r.dataset.group===group;
-      var okQ = !q || r.dataset.search.indexOf(q) >= 0;
-      r.hidden = !(okG && okQ);
+    tables.forEach(function(t){
+      var hit = 0;
+      Array.prototype.forEach.call(t.tBodies[0].rows, function(r){
+        var okG = group==='all' || r.dataset.group===group;
+        var okQ = !q || r.dataset.search.indexOf(q) >= 0;
+        r.hidden = !(okG && okQ); if(!r.hidden) hit++;
+      });
+      if(more && more.contains(t)) more.open = (q || group!=='all') ? hit>0 : wasOpen;
     });
   }
   document.querySelectorAll('[data-group-filter]').forEach(function(b){
@@ -211,7 +219,7 @@ footer{margin-top:44px;padding-top:14px;border-top:4px solid var(--ink);color:va
   });
   var s = document.getElementById('lens-search');
   if(s) s.addEventListener('input', function(){ q = s.value.trim().toLowerCase(); apply(); });
-  Array.prototype.forEach.call(table.tHead.rows[0].cells, function(th, ci){
+  tables.forEach(function(table){ var tbody = table.tBodies[0]; Array.prototype.forEach.call(table.tHead.rows[0].cells, function(th, ci){
     if(th.dataset.sort===undefined) return;
     th.addEventListener('click', function(){
       var asc = th.getAttribute('aria-sort') !== 'ascending';
@@ -225,6 +233,6 @@ footer{margin-top:44px;padding-top:14px;border-top:4px solid var(--ink);color:va
       });
       rows.forEach(function(r){ tbody.appendChild(r); });
     });
-  });
+  }); });
 })();
 </script></body></html>

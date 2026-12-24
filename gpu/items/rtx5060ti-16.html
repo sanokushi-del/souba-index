@@ -110,14 +110,17 @@ details summary{cursor:pointer;color:var(--text-secondary);font-size:13px;margin
 footer{margin-top:44px;padding-top:14px;border-top:4px solid var(--ink);color:var(--text-muted);font-size:12px} footer a{color:var(--text-secondary)}
 .only-narrow{display:none} @media (max-width:640px){.only-wide{display:none}.only-narrow{display:block}.tile .value{font-size:34px}.card{padding:16px}header{padding:32px 16px 16px;box-shadow:5px 5px 0 var(--up)}header h1{font-size:25px}.tiles{gap:12px}}
 /* 品目の表: 品目名は折り返す（相場と「楽天で探す」を横にスクロールせずに見せる）。狭い画面では余白を詰め、見出しも折り返す（2026-11-28 L-3） */
-#lens-table td.nm{white-space:normal;min-width:11em;max-width:20em;line-height:1.4} #lens-table .subline{font-size:11px;color:var(--text-muted);overflow-wrap:anywhere}
+.itable td.nm{white-space:normal;min-width:11em;max-width:20em;line-height:1.4} .itable .subline{font-size:11px;color:var(--text-muted);overflow-wrap:anywhere}
+/* 「いまの出品」の件数（値段の下に小さく）と、まだ相場の無い品目の折りたたみ（2026-12-24 M-4・M-10） */
+.itable .subline.cnt{display:block}
+.more-items{margin-top:18px;border-top:2px solid var(--ink)} .more-items summary{padding:4px 0;font-size:14px;font-weight:800;color:var(--text-primary)}
 /* 動きが大きく指数に入れていない品目の注記（広い画面でも出す。品目名の下の1行。2026-11-28 L-10） */
-#lens-table .subline.jump{display:block;margin-top:2px}
+.itable .subline.jump{display:block;margin-top:2px}
 /* 品目のページ（items/）へのリンクは、表の中で浮かないよう文字の色のまま、下線だけで示す（2026-11-29 L-13） */
-#lens-table td.nm a.itemlink{color:var(--text-primary);text-decoration:underline;text-decoration-color:var(--series-1);
+.itable td.nm a.itemlink{color:var(--text-primary);text-decoration:underline;text-decoration-color:var(--series-1);
   text-decoration-thickness:2px;text-underline-offset:3px}
-#lens-table td.nm a.itemlink:hover,#lens-table td.nm a.itemlink:focus-visible{text-decoration-color:var(--ink)}
-@media (max-width:640px){#lens-table th,#lens-table td{padding:8px 6px}#lens-table th{white-space:normal;word-break:keep-all}#lens-table td.nm{min-width:9em}#lens-table td.price{white-space:normal}}
+.itable td.nm a.itemlink:hover,.itable td.nm a.itemlink:focus-visible{text-decoration-color:var(--ink)}
+@media (max-width:640px){.itable th,.itable td{padding:8px 6px}.itable th{white-space:normal;word-break:keep-all}.itable td.nm{min-width:9em}.itable td.price{white-space:normal}}
 .prose h2{font-size:17px;margin-top:28px} .prose li{margin:4px 0} .prose code{background:var(--accent-wash);padding:1px 5px}
 
 /* 品目のページ（2026-11-29 L-13） */
@@ -137,22 +140,22 @@ header .item-meta{font-size:14px;font-weight:700;color:#ffe100}
 .same-group a:hover,.same-group a:focus-visible{background:var(--accent);color:var(--accent-ink)}
 .same-group .pr{flex:none;font-size:13px;font-variant-numeric:tabular-nums;color:var(--text-secondary)}
 .same-group a:hover .pr,.same-group a:focus-visible .pr{color:var(--accent-ink)}
-/* 狭い画面: 相場は桁が多いので1段を使い、4枚目（売れるまでの日数）が1枚だけ余らないよう、これも1段を使う */
+/* 狭い画面: 相場は桁が多いので1段を使い、4枚目が最後のときは1枚だけ余らないよう、これも1段を使う */
 @media (max-width:640px){.item-tiles .tile:first-child,.item-tiles .tile:nth-child(4):last-child{grid-column:1/-1}.item-cta .btn{padding:9px 20px}}
 </style></head>
 <body><div class="wrap">
 <header><h1>GeForce RTX 5060 Ti 16GB</h1>
 <p class="item-meta">GeForce RTX 50・ビデオメモリ 16GB</p>
-<nav><a href="../">グラフィックボード価格指数（指数）</a><a href="../#items">GPU別の相場</a><a href="../methodology.html">算出方法</a></nav><nav class="genre-nav" aria-label="ジャンル"><a class="gn-top" href="../../">相場指数トップ</a><ul><li><a href="../../watch/">腕時計</a></li><li><a href="../../whisky/">ウイスキー</a></li><li><a href="../../tcg/">トレカBOX</a></li><li><a href="../../bag/">ヴィトン</a></li><li><a href="../../sneaker/">スニーカー</a></li><li><a href="../../camera/">カメラ</a></li><li><a href="../../lens/">レンズ</a></li><li><a href="../../sake/">日本酒</a></li><li><a href="../../lego/">LEGO</a></li><li><a href="../../memory/">PCメモリ</a></li><li><a href="../../gpu/" aria-current="true">グラボ</a></li></ul></nav>
+<nav><a href="../">グラフィックボード価格指数（指数）</a><a href="../#items">GPU別の相場</a><a href="../methodology.html">算出方法</a></nav><nav class="genre-nav" aria-label="ジャンル"><a class="gn-top" href="../../">相場指数トップ</a><ul><li><a href="../../watch/">腕時計</a></li><li><a href="../../bag/">ヴィトン</a></li><li><a href="../../sneaker/">スニーカー</a></li><li><a href="../../camera/">カメラ</a></li><li><a href="../../lens/">レンズ</a></li><li><a href="../../whisky/">ウイスキー</a></li><li><a href="../../tcg/">トレカBOX</a></li><li><a href="../../sake/">日本酒</a></li><li><a href="../../lego/">LEGO</a></li><li><a href="../../memory/">PCメモリ</a></li><li><a href="../../gpu/" aria-current="true">グラボ</a></li></ul></nav>
 </header>
 
-<p class="item-lead">GeForce RTX 5060 Ti 16GBの相場は ¥170,280（2026年12月・中央値・33件）。前月比 ▼1.4%。</p><div class="tiles item-tiles"><div class="tile"><div class="label">相場（中央値）</div><div class="value">¥170,280</div><div class="note">2026年12月（速報）・中央値・33件</div></div><div class="tile"><div class="label">前月比（速報）</div><div class="value down">▼1.4%</div><div class="note">2026年11月との比</div></div><div class="tile"><div class="label">当月の件数</div><div class="value">33</div><div class="note">2026年12月・これまでの合計 75件</div></div></div><p class="prov">2026年12月（速報・12/24まで）の値は、月の途中の速報です。毎日の収集で変わり、月末の収集で確定します。</p><p class="item-cta"><a class="btn" href="https://hb.afl.rakuten.co.jp/ichiba/5982276a.a59433be.5982276b.0972be3d/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FRTX%25205060%2520Ti%252016GB%2F&amp;link_type=text" target="_blank" rel="sponsored noopener">楽天で探す</a><span class="ad">【広告】楽天市場の検索結果が開きます</span></p><section class="card"><h2>月ごとの相場</h2><p class="sub">月ごとの中央値と件数です。3件に届かない月は中央値を「—」にして、件数だけ出しています。</p><div class="only-wide"><div class="chart" tabindex="0" data-chart="{&quot;w&quot;: 720, &quot;x&quot;: [&quot;2026-11&quot;, &quot;2026-12&quot;], &quot;xlabels&quot;: [&quot;2026年11月&quot;, &quot;2026年12月&quot;], &quot;px&quot;: [60.0, 600.0], &quot;unit&quot;: &quot;yen&quot;, &quot;dec&quot;: 0, &quot;series&quot;: [{&quot;name&quot;: &quot;相場&quot;, &quot;values&quot;: [172625, 170280], &quot;color&quot;: &quot;--series-1&quot;}]}"><svg viewBox="0 0 720 280" role="img" aria-label="GeForce RTX 5060 Ti 16GBの月ごとの相場（中央値）"><g class="axis"><line class="gridline" x1="60" x2="600" y1="173.3" y2="173.3"/><text x="54" y="177.3" text-anchor="end">171,000</text><line class="gridline" x1="60" x2="600" y1="82.0" y2="82.0"/><text x="54" y="86.0" text-anchor="end">172,000</text><text x="60.0" y="272" text-anchor="middle">26/11</text><text x="600.0" y="272" text-anchor="middle">26/12</text></g><path class="line" d="M60.0,24.9 L600.0,239.1" style="stroke:var(--series-1)"/><circle cx="600.0" cy="239.1" r="4" style="fill:var(--series-1);stroke:var(--surface-1);stroke-width:2"/><text class="dlabel" x="610.0" y="243.1">相場 ¥170,280</text><line class="crosshair" x1="0" x2="0" y1="12" y2="252"/></svg><div class="tip" role="status"></div></div></div><div class="only-narrow"><div class="chart" tabindex="0" data-chart="{&quot;w&quot;: 380, &quot;x&quot;: [&quot;2026-11&quot;, &quot;2026-12&quot;], &quot;xlabels&quot;: [&quot;2026年11月&quot;, &quot;2026年12月&quot;], &quot;px&quot;: [60.0, 260.0], &quot;unit&quot;: &quot;yen&quot;, &quot;dec&quot;: 0, &quot;series&quot;: [{&quot;name&quot;: &quot;相場&quot;, &quot;values&quot;: [172625, 170280], &quot;color&quot;: &quot;--series-1&quot;}]}"><svg viewBox="0 0 380 300" role="img" aria-label="GeForce RTX 5060 Ti 16GBの月ごとの相場（中央値）"><g class="axis"><line class="gridline" x1="60" x2="260" y1="186.8" y2="186.8"/><text x="54" y="190.8" text-anchor="end">171,000</text><line class="gridline" x1="60" x2="260" y1="87.8" y2="87.8"/><text x="54" y="91.8" text-anchor="end">172,000</text><text x="60.0" y="292" text-anchor="middle">26/11</text><text x="260.0" y="292" text-anchor="middle">26/12</text></g><path class="line" d="M60.0,25.9 L260.0,258.1" style="stroke:var(--series-1)"/><circle cx="260.0" cy="258.1" r="4" style="fill:var(--series-1);stroke:var(--surface-1);stroke-width:2"/><text class="dlabel" x="270.0" y="262.1">相場 ¥170,280</text><line class="crosshair" x1="0" x2="0" y1="12" y2="272"/></svg><div class="tip" role="status"></div></div></div><div class="tablewrap"><table class="item-months"><thead><tr><th>月</th><th class="num">相場（中央値）</th><th class="num">件数</th></tr></thead><tbody><tr><td>2026年12月（速報・12/24まで）</td><td class="num">¥170,280</td><td class="num">33</td></tr><tr><td>2026年11月</td><td class="num">¥172,625</td><td class="num">42</td></tr></tbody></table></div></section><section class="card"><h2>同じグループのGPU</h2><p class="sub">GeForce RTX 50</p><ul class="same-group"><li><a href="rtx5050.html"><span>GeForce RTX 5050</span><span class="pr">¥87,140</span></a></li><li><a href="rtx5060.html"><span>GeForce RTX 5060</span><span class="pr">¥94,350</span></a></li><li><a href="rtx5060ti-8.html"><span>GeForce RTX 5060 Ti 8GB</span><span class="pr">¥118,693</span></a></li><li><a href="rtx5070.html"><span>GeForce RTX 5070</span><span class="pr">¥194,480</span></a></li><li><a href="rtx5070ti.html"><span>GeForce RTX 5070 Ti</span><span class="pr">¥283,580</span></a></li><li><a href="rtx5080.html"><span>GeForce RTX 5080</span><span class="pr">¥434,838</span></a></li><li><a href="rtx5090.html"><span>GeForce RTX 5090</span><span class="pr">¥1,478,525</span></a></li></ul></section><section class="card"><h2>この数字について</h2><p class="sub">価格は、在庫ありで出ていた新品の店頭価格の、月ごとの中央値です（出品ごとに月の中の中央値を取り、1件と数えます）。表示価格（送料・ポイント還元を含まない）で、実際に売れた価格ではありません。前月比は、前の月と当月の両方に出ていた同じ出品の価格比から計算します。</p><p class="sub">3件に届かない月は「—」にします。個別の出品は載せず、統計値だけを出しています。計算のしかたは<a href="../methodology.html">算出方法</a>のページに書いています。</p></section>
+<p class="item-lead">GeForce RTX 5060 Ti 16GBの相場は ¥170,280（2026年12月・中央値・33件）。前月比 ▼1.4%。</p><div class="tiles item-tiles"><div class="tile"><div class="label">相場（中央値）</div><div class="value">¥170,280</div><div class="note">2026年12月（速報）・中央値・33件</div></div><div class="tile"><div class="label">前月比（速報）</div><div class="value down">▼1.4%</div><div class="note">2026年11月との比</div></div><div class="tile"><div class="label">当月の件数</div><div class="value">33</div><div class="note">2026年12月・これまでの合計 75件</div></div></div><p class="prov">2026年12月（速報・12/25まで）の値は、月の途中の速報です。毎日の収集で変わり、月末の収集で確定します。</p><p class="item-cta"><a class="btn" href="https://hb.afl.rakuten.co.jp/ichiba/5982276a.a59433be.5982276b.0972be3d/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FRTX%25205060%2520Ti%252016GB%2F&amp;link_type=text" target="_blank" rel="sponsored noopener">楽天で探す</a><span class="ad">【広告】楽天市場の検索結果が開きます</span></p><section class="card"><h2>月ごとの相場</h2><p class="sub">月ごとの中央値と件数です。3件に届かない月は中央値を「—」にして、件数だけ出しています。</p><div class="only-wide"><div class="chart" tabindex="0" data-chart="{&quot;w&quot;: 720, &quot;x&quot;: [&quot;2026-11&quot;, &quot;2026-12&quot;], &quot;xlabels&quot;: [&quot;2026年11月&quot;, &quot;2026年12月&quot;], &quot;px&quot;: [60.0, 600.0], &quot;unit&quot;: &quot;yen&quot;, &quot;dec&quot;: 0, &quot;series&quot;: [{&quot;name&quot;: &quot;相場&quot;, &quot;values&quot;: [172625, 170280], &quot;color&quot;: &quot;--series-1&quot;}]}"><svg viewBox="0 0 720 280" role="img" aria-label="GeForce RTX 5060 Ti 16GBの月ごとの相場（中央値）"><g class="axis"><line class="gridline" x1="60" x2="600" y1="173.3" y2="173.3"/><text x="54" y="177.3" text-anchor="end">171,000</text><line class="gridline" x1="60" x2="600" y1="82.0" y2="82.0"/><text x="54" y="86.0" text-anchor="end">172,000</text><text x="60.0" y="272" text-anchor="middle">26/11</text><text x="600.0" y="272" text-anchor="middle">26/12</text></g><path class="line" d="M60.0,24.9 L600.0,239.1" style="stroke:var(--series-1)"/><circle cx="600.0" cy="239.1" r="4" style="fill:var(--series-1);stroke:var(--surface-1);stroke-width:2"/><text class="dlabel" x="610.0" y="243.1">相場 ¥170,280</text><line class="crosshair" x1="0" x2="0" y1="12" y2="252"/></svg><div class="tip" role="status"></div></div></div><div class="only-narrow"><div class="chart" tabindex="0" data-chart="{&quot;w&quot;: 380, &quot;x&quot;: [&quot;2026-11&quot;, &quot;2026-12&quot;], &quot;xlabels&quot;: [&quot;2026年11月&quot;, &quot;2026年12月&quot;], &quot;px&quot;: [60.0, 260.0], &quot;unit&quot;: &quot;yen&quot;, &quot;dec&quot;: 0, &quot;series&quot;: [{&quot;name&quot;: &quot;相場&quot;, &quot;values&quot;: [172625, 170280], &quot;color&quot;: &quot;--series-1&quot;}]}"><svg viewBox="0 0 380 300" role="img" aria-label="GeForce RTX 5060 Ti 16GBの月ごとの相場（中央値）"><g class="axis"><line class="gridline" x1="60" x2="260" y1="186.8" y2="186.8"/><text x="54" y="190.8" text-anchor="end">171,000</text><line class="gridline" x1="60" x2="260" y1="87.8" y2="87.8"/><text x="54" y="91.8" text-anchor="end">172,000</text><text x="60.0" y="292" text-anchor="middle">26/11</text><text x="260.0" y="292" text-anchor="middle">26/12</text></g><path class="line" d="M60.0,25.9 L260.0,258.1" style="stroke:var(--series-1)"/><circle cx="260.0" cy="258.1" r="4" style="fill:var(--series-1);stroke:var(--surface-1);stroke-width:2"/><text class="dlabel" x="270.0" y="262.1">相場 ¥170,280</text><line class="crosshair" x1="0" x2="0" y1="12" y2="272"/></svg><div class="tip" role="status"></div></div></div><div class="tablewrap"><table class="item-months"><thead><tr><th>月</th><th class="num">相場（中央値）</th><th class="num">件数</th></tr></thead><tbody><tr><td>2026年12月（速報・12/25まで）</td><td class="num">¥170,280</td><td class="num">33</td></tr><tr><td>2026年11月</td><td class="num">¥172,625</td><td class="num">42</td></tr></tbody></table></div></section><section class="card"><h2>同じグループのGPU</h2><p class="sub">GeForce RTX 50</p><ul class="same-group"><li><a href="rtx5050.html"><span>GeForce RTX 5050</span><span class="pr">¥87,890</span></a></li><li><a href="rtx5060.html"><span>GeForce RTX 5060</span><span class="pr">¥94,350</span></a></li><li><a href="rtx5060ti-8.html"><span>GeForce RTX 5060 Ti 8GB</span><span class="pr">¥118,693</span></a></li><li><a href="rtx5070.html"><span>GeForce RTX 5070</span><span class="pr">¥194,480</span></a></li><li><a href="rtx5070ti.html"><span>GeForce RTX 5070 Ti</span><span class="pr">¥283,580</span></a></li><li><a href="rtx5080.html"><span>GeForce RTX 5080</span><span class="pr">¥440,203</span></a></li><li><a href="rtx5090.html"><span>GeForce RTX 5090</span><span class="pr">¥1,478,525</span></a></li></ul></section><section class="card"><h2>この数字について</h2><p class="sub">価格は、在庫ありで出ていた新品の店頭価格の、月ごとの中央値です（出品ごとに月の中の中央値を取り、1件と数えます）。表示価格（送料・ポイント還元を含まない）で、実際に売れた価格ではありません。前月比は、前の月と当月の両方に出ていた同じ出品の価格比から計算します。</p><p class="sub">3件に届かない月は「—」にします。個別の出品は載せず、統計値だけを出しています。計算のしかたは<a href="../methodology.html">算出方法</a>のページに書いています。</p></section>
 <footer>
 <p>本サイトは価格データの統計情報を提供するもので、特定の商品の売買を勧めるものではありません。価格は店頭の表示価格（送料・ポイント還元を含まない）の統計で、実際に売れた価格ではありません。</p>
 
 <p>【広告】「楽天で探す」のリンクは楽天アフィリエイトを利用しています。リンク先で購入があると、本サイトに紹介料が支払われることがあります。</p>
 <p><a href="https://webservice.rakuten.co.jp/" target="_blank" rel="noopener">Supported by Rakuten Developers</a> ／ <a href="https://developer.yahoo.co.jp/sitemap/" target="_blank" rel="noopener">Webサービス by Yahoo! JAPAN</a></p>
-<p>更新: 2026-12-24</p>
+<p>更新: 2026-12-25</p>
 </footer></div><script>
 (function(){
   function fmt(v,unit,dec){ if(v===null||v===undefined) return '—';
@@ -192,14 +195,18 @@ header .item-meta{font-size:14px;font-weight:700;color:#ffe100}
     });
   });
 
-  // 品目の表: 並べ替え・グループ絞り込み・検索
-  var table = document.getElementById('lens-table'); if(!table) return;
-  var tbody = table.tBodies[0], group = 'all', q = '';
+  // 品目の表（相場のある品目と、折りたたんだ「まだ件数が足りない品目」の2つ）: 並べ替え・グループ絞り込み・検索
+  var tables = Array.prototype.slice.call(document.querySelectorAll('.itable')); if(!tables.length) return;
+  var more = document.querySelector('.more-items'), wasOpen = more && more.open, group = 'all', q = '';
   function apply(){
-    Array.prototype.forEach.call(tbody.rows, function(r){
-      var okG = group==='all' || r.dataset.group===group;
-      var okQ = !q || r.dataset.search.indexOf(q) >= 0;
-      r.hidden = !(okG && okQ);
+    tables.forEach(function(t){
+      var hit = 0;
+      Array.prototype.forEach.call(t.tBodies[0].rows, function(r){
+        var okG = group==='all' || r.dataset.group===group;
+        var okQ = !q || r.dataset.search.indexOf(q) >= 0;
+        r.hidden = !(okG && okQ); if(!r.hidden) hit++;
+      });
+      if(more && more.contains(t)) more.open = (q || group!=='all') ? hit>0 : wasOpen;
     });
   }
   document.querySelectorAll('[data-group-filter]').forEach(function(b){
@@ -210,7 +217,7 @@ header .item-meta{font-size:14px;font-weight:700;color:#ffe100}
   });
   var s = document.getElementById('lens-search');
   if(s) s.addEventListener('input', function(){ q = s.value.trim().toLowerCase(); apply(); });
-  Array.prototype.forEach.call(table.tHead.rows[0].cells, function(th, ci){
+  tables.forEach(function(table){ var tbody = table.tBodies[0]; Array.prototype.forEach.call(table.tHead.rows[0].cells, function(th, ci){
     if(th.dataset.sort===undefined) return;
     th.addEventListener('click', function(){
       var asc = th.getAttribute('aria-sort') !== 'ascending';
@@ -224,6 +231,6 @@ header .item-meta{font-size:14px;font-weight:700;color:#ffe100}
       });
       rows.forEach(function(r){ tbody.appendChild(r); });
     });
-  });
+  }); });
 })();
 </script></body></html>
